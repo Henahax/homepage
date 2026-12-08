@@ -113,7 +113,7 @@ async function fetchTreeFromServer() {
 
 		let current = group.find((channel) => Number(channel.order) === 0)
 		if (!current) {
-			return group.slice().sort((a, b) => Number(a.order) - Number(b.order))
+			return group.toSorted((a, b) => Number(a.order) - Number(b.order))
 		}
 
 		while (current) {

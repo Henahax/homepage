@@ -105,8 +105,9 @@
 {:else if error}
 	<div class="text-sm text-red-400">
 		Konnte Discord nicht laden: {error}.
-		<a class="underline" href={invite} rel="noopener noreferrer" target="_blank">Direkt beitreten</a
-		>
+		<a class="underline" href={invite} rel="noopener noreferrer" target="_blank">
+			Direkt beitreten
+		</a>
 	</div>
 {:else if data}
 	<div class="flex flex-col gap-4">
@@ -114,37 +115,40 @@
 			<div class="channels flex flex-col gap-1">
 				<div class="text-xs uppercase">channel</div>
 				<ul class="flex flex-col gap-1">
-					{#each data.channels as channel}
+					{#each data.channels as channel (channel.id)}
 						<li class="flex flex-col text-sm">
 							<ViewerChannel>
-								<i slot="icon" class="fa-solid fa-volume-high text-xs"></i>
-								<div slot="name">{channel.name}</div>
-								<div slot="usercount" class="text-xs text-neutral-500">
-									{#if (data.members ?? []).filter((m) => m.channel_id === channel.id).length > 0}
-										<i class="fa-solid fa-user"></i>
-										{(data.members ?? []).filter((m) => m.channel_id === channel.id).length}
-									{/if}
-								</div>
-								<div slot="content">
+								{#snippet icon()}<i class="fa-solid fa-volume-high text-xs"></i>{/snippet}
+								{#snippet name()}<div>{channel.name}</div>{/snippet}
+								{#snippet usercount()}
+									<div class="text-xs text-neutral-500">
+										{#if (data.members ?? []).filter((m) => m.channel_id === channel.id).length > 0}
+											<i class="fa-solid fa-user"></i>
+											{(data.members ?? []).filter((m) => m.channel_id === channel.id).length}
+										{/if}
+									</div>
+								{/snippet}
+								{#snippet content()}
 									{#if (data.members ?? []).some((m) => m.channel_id === channel.id)}
 										<ul class="flex flex-col gap-1 pl-9">
-											{#each (data.members ?? []).filter((m) => m.channel_id === channel.id) as member}
+											{#each (data.members ?? []).filter((m) => m.channel_id === channel.id) as member (member.id)}
 												<ViewerClient>
-													<img
-														slot="icon"
-														class="h-4 w-4 rounded-full"
-														src={member.avatar_url}
-														alt={`${member.username}'s avatar`}
-														loading="lazy"
-														decoding="async"
-														referrerpolicy="no-referrer"
-													/>
-													<div slot="name">{member.username}</div>
+													{#snippet icon()}
+														<img
+															class="h-4 w-4 rounded-full"
+															src={member.avatar_url}
+															alt={`${member.username}'s avatar`}
+															loading="lazy"
+															decoding="async"
+															referrerpolicy="no-referrer"
+														/>
+													{/snippet}
+													{#snippet name()}<div>{member.username}</div>{/snippet}
 												</ViewerClient>
 											{/each}
 										</ul>
 									{/if}
-								</div>
+								{/snippet}
 							</ViewerChannel>
 						</li>
 					{/each}
@@ -156,20 +160,19 @@
 			<div class="flex grow flex-col gap-1">
 				<div class="text-xs uppercase">online</div>
 				<ul class="flex flex-col">
-					{#each data.members as member}
+					{#each data.members as member (member.id)}
 						<ViewerClient>
-							<img
-								slot="icon"
-								class="h-4 w-4 rounded-full"
-								src={member.avatar_url}
-								alt={`${member.username}'s avatar`}
-								loading="lazy"
-								decoding="async"
-								referrerpolicy="no-referrer"
-							/>
-							<div slot="name">
-								{member.username}
-							</div>
+							{#snippet icon()}
+								<img
+									class="h-4 w-4 rounded-full"
+									src={member.avatar_url}
+									alt={`${member.username}'s avatar`}
+									loading="lazy"
+									decoding="async"
+									referrerpolicy="no-referrer"
+								/>
+							{/snippet}
+							{#snippet name()}<div>{member.username}</div>{/snippet}
 						</ViewerClient>
 					{/each}
 				</ul>

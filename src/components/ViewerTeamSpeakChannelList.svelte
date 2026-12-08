@@ -54,7 +54,7 @@
 </script>
 
 <ul class="flex w-full flex-col gap-1">
-	{#each normalizedTree as channel}
+	{#each normalizedTree as channel (channel.id ?? channel)}
 		<li class="flex w-full flex-col gap-1">
 			{#if isSpacer(channel)}
 				<!-- Spacer rendering -->
@@ -69,32 +69,37 @@
 			{:else}
 				<!-- Normal channel -->
 				<ViewerChannel>
-					<i slot="icon" class="fa-solid fa-message"></i>
-					<div slot="name">{channel.name}</div>
-
-					<div slot="usercount" class="text-xs">
-						{#if (channel.clients?.filter((c) => c.type == 0).length ?? 0) > 0}
-							<i class="fa-solid fa-user"></i>
-							{channel.clients?.filter((c) => c.type == 0).length}
-						{/if}
-					</div>
-					<div slot="content">
+					{#snippet icon()}<i class="fa-solid fa-message"></i>{/snippet}
+					{#snippet name()}<div>{channel.name}</div>{/snippet}
+					{#snippet usercount()}
+						<div class="text-xs">
+							{#if (channel.clients?.filter((c) => c.type == 0).length ?? 0) > 0}
+								<i class="fa-solid fa-user"></i>
+								{channel.clients?.filter((c) => c.type == 0).length}
+							{/if}
+						</div>
+					{/snippet}
+					{#snippet content()}
 						{#if (channel.clients?.filter((c) => c.type == 0).length ?? 0) > 0}
 							<ul class="flex flex-col gap-1 pl-9">
-								{#each channel.clients as client}
+								{#each channel.clients as client (client.id ?? client)}
 									{#if client.type == 0}
 										<ViewerClient>
-											<i slot="icon" class="fa-solid fa-circle text-sky-600 opacity-75"></i>
-											<div slot="name">{client.nickname}</div>
-											<div slot="add">
-												{#if countryFlagUrl(client.country)}
-													<img
-														src={countryFlagUrl(client.country)}
-														alt={client.country}
-														class="h-4 w-4 rounded-sm opacity-75"
-													/>
-												{/if}
-											</div>
+											{#snippet icon()}<i
+													class="fa-solid fa-circle text-sky-600 opacity-75"
+												></i>{/snippet}
+											{#snippet name()}<div>{client.nickname}</div>{/snippet}
+											{#snippet add()}
+												<div>
+													{#if countryFlagUrl(client.country)}
+														<img
+															src={countryFlagUrl(client.country)}
+															alt={client.country}
+															class="h-4 w-4 rounded-sm opacity-75"
+														/>
+													{/if}
+												</div>
+											{/snippet}
 										</ViewerClient>
 									{/if}
 								{/each}
@@ -106,7 +111,7 @@
 								<ChannelList tree={channel.children} />
 							</div>
 						{/if}
-					</div>
+					{/snippet}
 				</ViewerChannel>
 			{/if}
 		</li>
