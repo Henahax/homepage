@@ -32,7 +32,7 @@
 </script>
 
 {#if loading && tree.length === 0}
-	<p role="status" aria-live="polite">Loading TeamSpeak…</p>
+	<p>Loading TeamSpeak…</p>
 {:else}
 	<TeamSpeakChannelList {tree} />
 {/if}

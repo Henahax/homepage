@@ -32,13 +32,13 @@ const projects = [
 
 <Layout title="Projects - henahax.net">
 	<Card transitionName="projects-card">
-		<i slot="icon" class="fa-solid fa-code" aria-hidden="true" transition:name="projects-icon"></i>
-		<span slot="title" transition:name="projects-title">Projects</span>
+		<i slot="icon" class="fa-solid fa-code" transition:name="projects-icon"></i>
+		<div slot="title" transition:name="projects-title">Projects</div>
 		<div slot="content" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 			{
 				projects.map((project) => (
 					<a href={project.link} class="subcard row-span-3 grid grid-rows-subgrid gap-4 p-4">
-						<h2 class="pulp text-lg">{project.name}</h2>
+						<div class="pulp text-lg">{project.name}</div>
 						<div>{project.description}</div>
 						<div class="flex flex-wrap content-start gap-1">
 							{project.technologies.map((technology) => (
