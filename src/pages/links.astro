@@ -50,8 +50,8 @@ const links = [
 
 <Layout title="Links - henahax.net">
 	<Card transitionName="links-card">
-		<i slot="icon" class="fa-solid fa-link" transition:name="links-icon"></i>
-		<div slot="title" transition:name="links-title">Links</div>
+		<i slot="icon" class="fa-solid fa-link" aria-hidden="true" transition:name="links-icon"></i>
+		<span slot="title" transition:name="links-title">Links</span>
 		<div slot="content" class="grid grid-cols-[1fr_auto_auto_1fr] justify-center gap-2">
 			{
 				links.map((link) => (
@@ -67,8 +67,8 @@ const links = [
 						}
 					>
 						<span />
-						<i class={link.icon} />
-						<div>{link.name}</div>
+						<i class={link.icon} aria-hidden="true" />
+						<div>{link.name}<span class="sr-only"> (opens in a new tab)</span></div>
 						<span />
 					</a>
 				))

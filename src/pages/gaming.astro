@@ -51,20 +51,21 @@ const gamesCasual = [
 
 <Layout title="Gaming - henahax.net">
 	<Card transitionName="gaming-card">
-		<i slot="icon" class="fa-solid fa-gamepad" transition:name="gaming-icon"></i>
-		<div slot="title" transition:name="gaming-title">Gaming</div>
+		<i slot="icon" class="fa-solid fa-gamepad" aria-hidden="true" transition:name="gaming-icon"></i>
+		<span slot="title" transition:name="gaming-title">Gaming</span>
 		<a
 			slot="link"
 			target="_blank"
 			rel="noopener noreferrer"
 			href="https://steamcommunity.com/id/henahax/"
+			aria-label="Steam profile for Henahax"
 		>
-			<i class="fa-brands fa-steam"></i>
+			<i class="fa-brands fa-steam" aria-hidden="true"></i>
 		</a>
 
 		<div slot="content" class="flex flex-col gap-8">
 			<div class="flex flex-col gap-2">
-				<div class="text-sm">active:</div>
+				<h2 class="text-sm">Active games</h2>
 				<div class="flex flex-col gap-2">
 					{
 						gamesActive.map((game) => (
@@ -75,7 +76,7 @@ const gamesCasual = [
 								class="subcard backgroundCard flex items-center gap-2 rounded-xl p-4 pulp"
 								style={"background-image: url('" + game.image + "');"}
 							>
-								<img src={game.icon} class="size-8 object-contain" />
+							<img src={game.icon} alt="" aria-hidden="true" class="size-8 object-contain" />
 								<div class="game-title">{game.name}</div>
 							</a>
 						))
@@ -84,7 +85,7 @@ const gamesCasual = [
 			</div>
 
 			<div class="flex flex-col gap-2">
-				<div class="text-sm">casual:</div>
+				<h2 class="text-sm">Casual games</h2>
 				<div class="flex flex-row flex-wrap gap-2">
 					{
 						gamesCasual.map((game) => (

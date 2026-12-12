@@ -29,15 +29,24 @@ const { title } = Astro.props
 		<ClientRouter />
 	</head>
 	<body class="flex min-h-dvh flex-col">
-		<app
+		<a
+			href="#main-content"
+			class="sr-only fixed top-2 left-2 z-50 rounded-lg bg-white px-4 py-3 font-semibold text-neutral-950 focus:not-sr-only"
+		>
+			Skip to main content
+		</a>
+		<header class="flex w-full justify-center">
+			<Banner isLayout={true} />
+		</header>
+		<main
+			id="main-content"
 			class="flex w-full max-w-4xl grow flex-col content-center justify-center gap-8 self-center p-8"
 		>
-			<Banner isLayout={true} />
 			<slot />
-		</app>
+		</main>
 		<footer class="flex justify-end items-center w-full">
 			<a id="source" class="flex items-center p-1 gap-1 text-sm" href="https://github.com/henahax/homepage">
-				<i class="fa-brands fa-github"></i>
+				<i class="fa-brands fa-github" aria-hidden="true"></i>
 				<span>Source</span>
 			</a>
 		</footer>

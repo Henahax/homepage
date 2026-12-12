@@ -117,6 +117,11 @@
 	color: var(--foreground);
 }
 
+:focus-visible {
+	outline: 3px solid var(--enhanced);
+	outline-offset: 3px;
+}
+
 .oracle {
 	font-family: Oracle;
 }
@@ -385,7 +390,7 @@ a.subcard:focus-visible {
 }
 
 .link-card:hover,
-.links-card:focus-visible {
+.link-card:focus-visible {
 	transform: skew(-10deg) scale(1.01);
 	border-color: var(--secondary);
 }

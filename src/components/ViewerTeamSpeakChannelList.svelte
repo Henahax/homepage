@@ -69,15 +69,15 @@
 			{:else}
 				<!-- Normal channel -->
 				<ViewerChannel>
-					{#snippet icon()}<i class="fa-solid fa-message"></i>{/snippet}
-					{#snippet name()}<div>{channel.name}</div>{/snippet}
+					{#snippet icon()}<i class="fa-solid fa-message" aria-hidden="true"></i>{/snippet}
+					{#snippet name()}<span>{channel.name}</span>{/snippet}
 					{#snippet usercount()}
-						<div class="text-xs">
+						<span class="text-xs">
 							{#if (channel.clients?.filter((c) => c.type == 0).length ?? 0) > 0}
-								<i class="fa-solid fa-user"></i>
+								<i class="fa-solid fa-user" aria-hidden="true"></i>
 								{channel.clients?.filter((c) => c.type == 0).length}
 							{/if}
-						</div>
+						</span>
 					{/snippet}
 					{#snippet content()}
 						{#if (channel.clients?.filter((c) => c.type == 0).length ?? 0) > 0}
@@ -87,14 +87,15 @@
 										<ViewerClient>
 											{#snippet icon()}<i
 													class="fa-solid fa-circle text-sky-600 opacity-75"
+								aria-hidden="true"
 												></i>{/snippet}
-											{#snippet name()}<div>{client.nickname}</div>{/snippet}
+							{#snippet name()}<span>{client.nickname}</span>{/snippet}
 											{#snippet add()}
 												<div>
 													{#if countryFlagUrl(client.country)}
 														<img
 															src={countryFlagUrl(client.country)}
-															alt={client.country}
+									alt="Flag for {client.country}"
 															class="h-4 w-4 rounded-sm opacity-75"
 														/>
 													{/if}

@@ -16,12 +16,12 @@
 
 <details open>
 	<summary class="flex">
-		<div class="grid w-full grid-cols-[auto_auto_1fr_auto] items-center gap-2">
-			<i class="arrow fa-solid fa-angle-right text-xs"></i>
+		<span class="grid w-full grid-cols-[auto_auto_1fr_auto] items-center gap-2">
+			<i class="arrow fa-solid fa-angle-right text-xs" aria-hidden="true"></i>
 			{@render icon?.()}
 			{@render name?.()}
 			{@render usercount?.()}
-		</div>
+		</span>
 	</summary>
 	{@render content?.()}
 </details>
