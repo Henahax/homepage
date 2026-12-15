@@ -7,20 +7,22 @@ const { transitionName } = Astro.props
 ---
 
 <div class="flex flex-col">
-	<a class="btn btn-secondary flex items-center" href="/">
-		<i class="fa-solid fa-angle-left"></i>
-		<div>Back</div>
-	</a>
-
-	<div
-		class="btn btn-primary card-header card-title flex w-fit items-center font-extrabold uppercase"
-		transition:name={transitionName + '-card'}
-	>
-		<div class="flex items-center gap-4">
-			<slot name="icon" transition:name={transitionName + '-icon'} />
-			<slot name="title" transition:name={transitionName + '-title'} />
-			<slot name="link" />
+	<div class="flex items-center justify-between gap-4">
+		<div
+			class="btn btn-primary card-header card-title flex w-fit items-center font-extrabold uppercase"
+			transition:name={transitionName + '-card'}
+		>
+			<div class="flex items-center gap-4">
+				<slot name="icon" />
+				<slot name="title" />
+				<slot name="link" />
+			</div>
 		</div>
+
+		<a class="btn btn-secondary btn-back flex shrink-0 items-center" href="/">
+			<i class="fa-solid fa-angle-left"></i>
+			<div>Back</div>
+		</a>
 	</div>
 
 	<div
