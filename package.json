@@ -28,7 +28,6 @@
 		"@astrojs/check": "^0.9.12",
 		"@astrojs/node": "^11.2.3",
 		"@astrojs/svelte": "^9.1.7",
-		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.1.16",
 		"astro": "^7.5.5",
 		"autoprefixer": "^10.4.21",
