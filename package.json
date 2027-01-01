@@ -41,5 +41,9 @@
 		"teamspeak.js": "^1.11.2",
 		"tslib": "^2.8.1",
 		"typescript": "^5.9.3"
+	},
+	"overrides": {
+		"css-select": "7.0.0",
+		"css-what": "8.1.0"
 	}
 }
